@@ -1,5 +1,4 @@
 #include "main.h"
-#include "lemlib/api.hpp"
 #include "debug_screen.hpp"
 
 
@@ -10,16 +9,17 @@ pros::MotorGroup right_dr({10,17},pros::MotorGearset::blue);
 
 pros::Imu imu(1);
 pros::Rotation vertical_tw(-18);
-pros::Rotation horizontal_tw(3);
+pros::Rotation horizontal_tw(-3);
 // drivetrain settings
 lemlib::Drivetrain drivetrain(&left_dr, // left motor group
                               &right_dr, // right motor group
                               12, // 10 inch track width
                               lemlib::Omniwheel::NEW_275, //	 using new 4" omnis
-                              150, // drivetrain rpm is 360
+                              450, // drivetrain rpm is 360
                               6 // horizontal drift is 2 (for now)
 );
 
+ASSET(test_path_dj_txt);
 lemlib::TrackingWheel horizontal_tracking_wheel(&horizontal_tw, lemlib::Omniwheel::NEW_2, 0);
 // vertical tracking wheel
 lemlib::TrackingWheel vertical_tracking_wheel(&vertical_tw, lemlib::Omniwheel::NEW_2, 1.5);
@@ -128,15 +128,8 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-	chassis.setPose(0,0,0);
-	chassis.moveToPoint(0,24,2000);
-	chassis.turnToHeading(90,2000);
-	chassis.moveToPoint(24,24,2000);
-	chassis.turnToHeading(180,2000);
-	chassis.moveToPoint(24,0,2000);
-	chassis.turnToHeading(270,2000);
-	chassis.moveToPoint(0,0,2000);
-	chassis.turnToHeading(0,2000);
+	chassis.setPose(30.326,14.346,180);
+	chassis.follow(test_path_dj_txt,8.0,10000,true);
 }
 
 /**
