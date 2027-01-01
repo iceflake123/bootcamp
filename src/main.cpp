@@ -160,6 +160,11 @@ void opcontrol() {
 			chassis.moveToPoint(0, 0, 4000);
 			chassis.waitUntilDone();
 		}
+		if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+			chassis.setPose(0, 0, 0);
+			chassis.turnToHeading(90, 2000);
+			chassis.waitUntilDone();
+		}
 
 		pros::delay(20);
 	}
